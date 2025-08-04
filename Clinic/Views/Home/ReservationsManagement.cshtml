@@ -1,0 +1,69 @@
+﻿@model List<Appointment>
+@{
+    ViewData["Title"] = "Reservation Management";
+}
+
+<h2>Reservation Management</h2>
+
+<ul class="nav nav-tabs" id="reservationTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <a class="nav-link active" id="all-tab" data-bs-toggle="tab" href="#all" role="tab">All Reservations</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="by-doctor-tab" data-bs-toggle="tab" href="#by-doctor" role="tab">By Doctor</a>
+    </li>
+</ul>
+
+<div class="tab-content mt-3" id="reservationTabsContent">
+    <!-- All Reservations -->
+    <div class="tab-pane fade show active" id="all" role="tabpanel">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Doctor</th>
+                    <th>Patient</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var appt in Model)
+                {
+                    <tr>
+                        <td>@appt.Doctor?.Name</td>
+                        <td>@appt.PatientName</td>
+                        <td>@appt.AppointmentDate.ToShortDateString()</td>
+                        <td>@appt.AppointmentTime.ToString(@"hh\:mm")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Grouped by Doctor -->
+    <div class="tab-pane fade" id="by-doctor" role="tabpanel">
+        @foreach (var doctorGroup in Model.GroupBy(a => a.Doctor.Name))
+        {
+            <h5 class="mt-4">Dr. @doctorGroup.Key</h5>
+            <table class="table table-sm table-hover">
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var appt in doctorGroup)
+                    {
+                        <tr>
+                            <td>@appt.PatientName</td>
+                            <td>@appt.AppointmentDate.ToShortDateString()</td>
+                            <td>@appt.AppointmentTime.ToString(@"hh\:mm")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
